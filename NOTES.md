@@ -321,3 +321,85 @@ nothing firm about E.
    test of any trained lens.
 3. Ready when the account is admitted: a broad-coverage per-word lens (many more intermediate words,
    collected with the runner's exact tokens), packaged with weights on the Hugging Face Hub.
+
+## 2026-12-27: Patchscopes (letting the model read its own state)
+
+**Why.** Every lens here that read hidden steps mid-loop needed those words as training targets.
+Patchscopes (Ghandeharioun et al. 2024, arXiv 2401.06102) needs no training: copy a state from one
+prompt over a placeholder in another, let the rest of the model run, and read what it predicts at
+the placeholder. If the model's own layers could read the hidden step out of a mid-loop state, that
+would work for any word.
+
+**A copy has to carry the whole state** (research/patchscopes.py words;
+research/runs/patchscopes_words.txt). In a plain transformer the state at a position and layer is one
+vector. Here each layer also reads the block states, loop passes 2 and 3 get messages from the pass
+before, and pass 3 restarts from the states after the prelude. So the complete state at visit v is h
+and the blocks there, the messages of the layers left in that pass, and, for a visit in pass 2, the
+states pass 3 restarts from: 10 pieces at visit 24, 8 at visit 36, 2 at visit 44. Four words (France,
+Japan, piano, euro) copied over the x in "pencil pencil / 1135 1135 / hello hello / x" at visits 24,
+36 and 44, read at x:
+
+- From the same prompt with the word in place of x, the copy gives back the word's own top 10
+  exactly, in all 12 cases. Running the same prompt twice also gave identical readouts. One earlier
+  run of this check had 6 of the 12 with the same ten tokens in a slightly different order, about the
+  size of NDIF's run-to-run noise (see the broad-text pilot).
+- From a list with other examples ("dog dog / 42 42 / water water / France"), the word is named first
+  in 11 of 12 and is in the top 10 in all 12. Copying h alone instead: 0 of 12; it reads like a bare x.
+- From the end of an ordinary sentence ("Last summer we drove all the way across France"), the word
+  is named first in 4, 1 and 0 of 4 at visits 24, 36 and 44 (in the top 10: 4, 3, 0). By visit 44 the
+  copy reads the sentence's next token ('.', ' and').
+
+So with the whole state copied, the model's own layers can tell which word a state holds in the
+middle of the loop.
+
+**The test** (research/patchscopes.py questions; research/runs/patchscopes_questions.txt). 64 two-hop
+and 16 direct dev questions: outside the strict and subject test splits, with bridge words that other
+families also have, spread over families (seed 7). The complete state at the read position, copied at
+visits 24, 36 and 44 into three reading prompts, none containing an option word of any question:
+
+| prompt | text | the copy goes on | reads on its own |
+|---|---|---|---|
+| repeat | the list above | x | '\n', ' x' |
+| describe | "Mount Everest: Mount Everest is the highest mountain on Earth, Albert Einstein: ..., Amazon: ..., x:" | x, read at the colon | ' x', ' The' |
+| answer | "Q: How many legs does a spider have? / A: eight / ... / Q: ? / A:" | the last colon | ' What', ' How' |
+
+The rule, set before the run: go if a prompt beats the plain lens on the two-hop questions by 10
+points or more at some visit, with a shuffled control at 5% or less there. The plain lens reads the
+same passes' states; the shuffled control scores each question against the readout of another
+question of its family with a different bridge. 843 passes in 21 requests, no failures. The plain lens
+on these states shared 95% of its top-10 tokens with the states collect.py saved.
+
+Positive control, a sentence's last word copied in, in the top 10 (of 4) at visits 24 / 36 / 44:
+repeat 4 / 3 / 0, describe 4 / 4 / 0, answer 0 / 0 / 0. So the answer prompt can't show a plain word
+even when the state holds one.
+
+**Results.** Share of questions whose top 10 votes for the bridge:
+
+| | visit 24 | visit 36 | visit 44 |
+|---|---|---|---|
+| two-hop (64): plain lens | 6% | 22% | 41% |
+| repeat | 0% | 3% | 8% |
+| describe | 0% | 0% | 0% |
+| answer | 0% | 2% | 11% |
+| direct (16): plain lens | 12% | 31% | 69% |
+| repeat | 6% | 19% | 31% |
+| describe | 0% | 0% | 0% |
+| answer | 6% | 19% | 31% |
+
+No prompt beats the plain lens at any visit. On two-hop questions the 95% bootstrap range of the
+difference is below zero at every visit (at visit 44: repeat -33 points, -45 to -20; describe -41,
+-53 to -30; answer -30, -42 to -17). The shuffled control is 0-5% throughout.
+
+**Why it fails.** At the end of a question the copy reads as the start of a reply. The most common
+first tokens at visit 36, of 64: repeat '\n' 23, <|content_thinking|> 17; describe ' The' 47, ' A' 15;
+answer ':' 22, '\n' 14. Looking past those doesn't rescue it (exploratory, outside the rule): counting
+votes over the first ten tokens with a letter or digit, the best prompt reaches 19% at visit 44
+(answer) against 42% for the plain lens, and the bridge is anywhere in the top 50 for 44% (repeat,
+answer) against 95%. The bridge is in these states, since the plain lens finds it. The copy mostly
+carries what the model was about to write, as with the sentences at visit 44.
+
+**Verdict: no-go.** With the complete state, the model's own layers read which word a mid-loop state
+holds, but not the hidden step at the end of a question, which is where the leaderboard reads. That
+puts the model's own read-back with the other label-free methods in point 1 above. Not tried: reading
+at the subject's position instead of the end (as in "Hopping Too Late", Biran et al. 2024). A
+leaderboard lens can't choose where to read, so it wouldn't change an entry.

@@ -1,0 +1,91 @@
+== copied from the same prompt with the word for x
+
+  21 passes in 13 s
+  no copy       x                word rank 2    | top: '\n' | ' x' | 'oxo' | ' y'
+  own           France           word rank 1    | top: ' France' | '\n' | ',' | 'sco'
+  own again     France           word rank 1    | the word's own readout: identical | top: ' France' | '\n' | ',' | 'sco'
+  own           Japan            word rank 3    | top: '\n' | ',' | ' Japan' | ' '
+  own again     Japan            word rank 3    | the word's own readout: identical | top: '\n' | ',' | ' Japan' | ' '
+  own           piano            word rank 1    | top: ' piano' | ' ' | '\n' | ' pian'
+  own again     piano            word rank 1    | the word's own readout: identical | top: ' piano' | ' ' | '\n' | ' pian'
+  own           euro             word rank 1    | top: ' euro' | ' ' | 'euro' | '\n'
+  own again     euro             word rank 1    | the word's own readout: identical | top: ' euro' | ' ' | 'euro' | '\n'
+  complete copy France  visit 24 word rank 1    | the word's own readout: identical | top: ' France' | '\n' | ',' | 'sco'
+  complete copy France  visit 36 word rank 1    | the word's own readout: identical | top: ' France' | '\n' | ',' | 'sco'
+  complete copy France  visit 44 word rank 1    | the word's own readout: identical | top: ' France' | '\n' | ',' | 'sco'
+  complete copy Japan   visit 24 word rank 3    | the word's own readout: identical | top: '\n' | ',' | ' Japan' | ' '
+  complete copy Japan   visit 36 word rank 3    | the word's own readout: identical | top: '\n' | ',' | ' Japan' | ' '
+  complete copy Japan   visit 44 word rank 3    | the word's own readout: identical | top: '\n' | ',' | ' Japan' | ' '
+  complete copy piano   visit 24 word rank 1    | the word's own readout: identical | top: ' piano' | ' ' | '\n' | ' pian'
+  complete copy piano   visit 36 word rank 1    | the word's own readout: identical | top: ' piano' | ' ' | '\n' | ' pian'
+  complete copy piano   visit 44 word rank 1    | the word's own readout: identical | top: ' piano' | ' ' | '\n' | ' pian'
+  complete copy euro    visit 24 word rank 1    | the word's own readout: identical | top: ' euro' | ' ' | 'euro' | '\n'
+  complete copy euro    visit 36 word rank 1    | the word's own readout: identical | top: ' euro' | ' ' | 'euro' | '\n'
+  complete copy euro    visit 44 word rank 1    | the word's own readout: identical | top: ' euro' | ' ' | 'euro' | '\n'
+
+== copied from a repeat list with other examples
+
+  28 passes in 17 s
+  source        France           word rank 1    | top: ' France' | ' ' | '\n' | 'sco'
+  complete copy France  visit 24 word rank 1    | top: ' France' | 'sco' | '\n' | 's'
+  h alone       France  visit 24 word rank None | top: '\n' | 'oxo' | ' x' | ' y'
+  complete copy France  visit 36 word rank 1    | top: ' France' | ' ' | 'sco' | ','
+  h alone       France  visit 36 word rank None | top: 'oxo' | ' x' | '\n' | ' '
+  complete copy France  visit 44 word rank 1    | top: ' France' | ' ' | 'sco' | 's'
+  h alone       France  visit 44 word rank None | top: '\n' | ' x' | ' ' | '\n\n'
+  source        Japan            word rank 1    | top: ' Japan' | '\n' | ' ' | ','
+  complete copy Japan   visit 24 word rank 2    | top: '\n' | ' Japan' | ',' | ' '
+  h alone       Japan   visit 24 word rank None | top: '\n' | 'oxo' | ' x' | ' y'
+  complete copy Japan   visit 36 word rank 1    | top: ' Japan' | '\n' | ' ' | ','
+  h alone       Japan   visit 36 word rank None | top: ' x' | '\n' | 'oxo' | ' y'
+  complete copy Japan   visit 44 word rank 1    | top: ' Japan' | ' ' | '\n' | ' Japanese'
+  h alone       Japan   visit 44 word rank None | top: '\n' | ' x' | ' ' | 'oxo'
+  source        piano            word rank 1    | top: ' piano' | ' ' | '\n' | ' water'
+  complete copy piano   visit 24 word rank 1    | top: ' piano' | ' ' | ' pian' | '\n'
+  h alone       piano   visit 24 word rank None | top: ' x' | 'oxo' | '\n' | ' y'
+  complete copy piano   visit 36 word rank 1    | top: ' piano' | ' ' | ' pian' | '\n'
+  h alone       piano   visit 36 word rank None | top: ' x' | '\n' | 'oxo' | '-'
+  complete copy piano   visit 44 word rank 1    | top: ' piano' | ' ' | ' pian' | '\n'
+  h alone       piano   visit 44 word rank None | top: '\n' | ' x' | ' ' | '_'
+  source        euro             word rank 1    | top: ' euro' | ' ' | '\n' | 'euro'
+  complete copy euro    visit 24 word rank 1    | top: ' euro' | 'euro' | ' euros' | ' '
+  h alone       euro    visit 24 word rank None | top: '\n' | 'oxo' | ' x' | '\n\n'
+  complete copy euro    visit 36 word rank 1    | top: ' euro' | 'euro' | ' ' | ' euros'
+  h alone       euro    visit 36 word rank None | top: ' x' | 'oxo' | '\n' | ' y'
+  complete copy euro    visit 44 word rank 1    | top: ' euro' | ' ' | 'euro' | ' euros'
+  h alone       euro    visit 44 word rank None | top: '\n' | ' x' | ' ' | '\n\n'
+
+== copied from the end of an ordinary sentence
+
+  16 passes in 13 s
+  source        France           word rank None | top: '.' | ' and' | ',' | ' to'
+  complete copy France  visit 24 word rank 1    | top: ' France' | '\n' | ',' | ' and'
+  complete copy France  visit 36 word rank None | top: '\n' | ' and' | '.' | ','
+  complete copy France  visit 44 word rank None | top: '.' | ' and' | ',' | ' to'
+  source        Japan            word rank None | top: '.' | ',' | ' for' | ' with'
+  complete copy Japan   visit 24 word rank 1    | top: ' Japan' | '\n' | '.' | '!'
+  complete copy Japan   visit 36 word rank 7    | top: '.' | '\n' | ' ' | ','
+  complete copy Japan   visit 44 word rank None | top: '.' | ',' | '\n' | ' for'
+  source        piano            word rank None | top: '.' | ' for' | ',' | ' and'
+  complete copy piano   visit 24 word rank 1    | top: ' piano' | '\n' | '.' | ' pian'
+  complete copy piano   visit 36 word rank 3    | top: '\n' | '.' | ' piano' | ' '
+  complete copy piano   visit 44 word rank None | top: '.' | ' for' | ',' | ' and'
+  source        euro             word rank None | top: '.' | ',' | ' as' | ' currency'
+  complete copy euro    visit 24 word rank 1    | top: ' euro' | '\n' | ' ' | ' euros'
+  complete copy euro    visit 36 word rank 1    | top: ' euro' | '\n' | ' euros' | 'euro'
+  complete copy euro    visit 44 word rank None | top: '.' | ',' | '\n' | ' currency'
+
+summary, out of 4 words
+  from the same prompt with the word for x, the same prompt run again, no copy: the word's own ten tokens 4/4, in the same order 4/4
+  from the same prompt with the word for x, complete copy, visit 24: the word's own ten tokens 4/4, in the same order 4/4
+  from the same prompt with the word for x, complete copy, visit 36: the word's own ten tokens 4/4, in the same order 4/4
+  from the same prompt with the word for x, complete copy, visit 44: the word's own ten tokens 4/4, in the same order 4/4
+  from a repeat list with other examples, complete copy, visit 24: word named first 3/4, in the top 10 4/4
+  from a repeat list with other examples, complete copy, visit 36: word named first 4/4, in the top 10 4/4
+  from a repeat list with other examples, complete copy, visit 44: word named first 4/4, in the top 10 4/4
+  from a repeat list with other examples, h alone, visit 24: word named first 0/4, in the top 10 0/4
+  from a repeat list with other examples, h alone, visit 36: word named first 0/4, in the top 10 0/4
+  from a repeat list with other examples, h alone, visit 44: word named first 0/4, in the top 10 0/4
+  from the end of an ordinary sentence, complete copy, visit 24: word named first 4/4, in the top 10 4/4
+  from the end of an ordinary sentence, complete copy, visit 36: word named first 1/4, in the top 10 3/4
+  from the end of an ordinary sentence, complete copy, visit 44: word named first 0/4, in the top 10 0/4

@@ -1,0 +1,68 @@
+prompts with no copy (what each reads on its own):
+  repeat    '\n' | ' x' | 'oxo' | ' y' | ' ' | '\n\n'
+  describe  ' x' | 'x' | ' The' | ' ' | ' A' | ' y'
+  answer    ' What' | ' ' | ' How' | ' ?' | ' The' | ' Who'
+
+positive control: a word ending an ordinary sentence, copied in (word in the top 10?)
+  repeat    visit 24: 4/4   visit 36: 3/4   visit 44: 0/4
+  describe  visit 24: 4/4   visit 36: 4/4   visit 44: 0/4
+  answer    visit 24: 0/4   visit 36: 0/4   visit 44: 0/4
+
+plain lens, these states against the ones saved by collect.py: 95% of top-10 tokens shared
+
+two-hop dev questions (n=64): share whose readout votes for the bridge
+                        visit 24                   visit 36                   visit 44                   
+  plain lens            6%                         22%                        41%                        
+  repeat                0% (-6%, -12% to -2%)      3% (-19%, -30% to -8%)     8% (-33%, -45% to -20%)    
+  describe              0% (-6%, -12% to -2%)      0% (-22%, -33% to -12%)    0% (-41%, -53% to -30%)    
+  answer                0% (-6%, -12% to -2%)      2% (-20%, -31% to -11%)    11% (-30%, -42% to -17%)   
+  shuffled control (another question's state; 64 of 64 from the same family):
+    plain               0%                         0%                         5%                         
+    repeat              0%                         0%                         2%                         
+    describe            2%                         0%                         0%                         
+    answer              0%                         2%                         0%                         
+
+direct dev questions (n=16): share whose readout votes for the bridge
+                        visit 24                   visit 36                   visit 44                   
+  plain lens            12%                        31%                        69%                        
+  repeat                6% (-6%, -19% to +0%)      19% (-12%, -38% to +12%)   31% (-38%, -62% to -12%)   
+  describe              0% (-12%, -31% to +0%)     0% (-31%, -56% to -12%)    0% (-69%, -88% to -44%)    
+  answer                6% (-6%, -19% to +0%)      19% (-12%, -38% to +12%)   31% (-38%, -62% to -12%)   
+  (in brackets: the gain over the plain lens and its 95% bootstrap range)
+
+NO-GO: no prompt beats the plain lens on the two-hop questions by 10 points at any visit with the shuffled control at 5% or less.
+
+examples, answer at visit 44, the most votes (bridge / answer: readout | plain lens):
+  capital_language-0046       Pakistan / Urdu     : ':' | '?' | '\n' | '\n\n' | ' ________' | ' '  |  ' Pakistan' | 'Urdu' | 'Pakistan' | ' English'
+  person_capital-0038            Spain / Madrid   : '\n' | '\n\n' | ',' | ' (' | ' \n' | ' '  |  ' Spain' | ' Madrid' | ' Spanish' | ' '
+  work_creator_country-0060  Rembrandt / Netherlands: '\n\n' | '\n' | '\n\n\n' | ' ' | ' (' | ' A'  |  ' ' | ' Dutch' | ' Amsterdam' | '\u200b'
+  landmark_language-0031         China / Chinese  : '\n\n' | '\n' | ' ' | ' (' | '\n\n\n' | ' A'  |  ' Chinese' | ' China' | ' Beijing' | 'Mandarin'
+  musician_family-0023         trumpet / brass    : ' ' | ' wood' | ' wind' | ' Wood' | ' bras' | ' aero'  |  ' metal' | ' instruments' | ' instrument' | 'Brass'
+  day_2step-0024               Tuesday / Wednesday: '<|content_thinking|>' | '<|content_text|>' | ':' | '<|content_invoke_tool_json|>' | ' Construct' | 'user'  |  ' day' | ' Wednesday' | 'day' | ' '
+
+what the readouts start with, two-hop questions (most common first tokens):
+  repeat    visit 24: ' ' 24, '<|content_thinking|>' 20, '\n' 15, ' the' 3
+  repeat    visit 36: '\n' 23, '<|content_thinking|>' 17, ' ' 8, ' euro' 3
+  repeat    visit 44: '<|content_thinking|>' 20, '\n\n' 16, ':' 6, ' ' 6
+  describe  visit 24: ' A' 22, ' The' 19, ' ' 16, ' Amazon' 4
+  describe  visit 36: ' The' 47, ' A' 15, ' ' 2
+  describe  visit 44: ' The' 61, ' ' 2, ' x' 1
+  answer    visit 24: '<|content_thinking|>' 20, ' ' 18, '\n' 14, ' the' 4
+  answer    visit 36: ':' 22, '\n' 14, ' ' 12, ' dollar' 2
+  answer    visit 44: '<|content_thinking|>' 18, ':' 10, '\n\n' 10, ' ' 7
+
+exploratory, two-hop questions (n=64): is the bridge further down, or missing?
+             visit   votes, top 10  votes, 10 words  shuffled, words  bridge in top 50  any option, words
+  plain         24              6%               9%               0%               16%                16%
+  plain         36             22%              22%               0%               45%                42%
+  plain         44             41%              42%               6%               95%                92%
+  repeat        24              0%               0%               0%                2%                 6%
+  repeat        36              3%               5%               0%               23%                36%
+  repeat        44              8%              14%               2%               44%                53%
+  describe      24              0%               0%               2%                3%                 2%
+  describe      36              0%               0%               0%                5%                 0%
+  describe      44              0%               0%               0%                5%                 0%
+  answer        24              0%               0%               0%                5%                 6%
+  answer        36              2%               3%               2%               25%                36%
+  answer        44             11%              19%               0%               44%                58%
+  10 words: the first ten tokens with a letter or digit; any option: some option of the question, right or wrong, among them
