@@ -1,0 +1,578 @@
+[
+ {
+  "lens": "plain",
+  "visit": 0,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 1,
+  "all": 0.12,
+  "two_hop": 0.2
+ },
+ {
+  "lens": "plain",
+  "visit": 2,
+  "all": 0.12,
+  "two_hop": 0.2
+ },
+ {
+  "lens": "plain",
+  "visit": 3,
+  "all": 0.04,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 4,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 5,
+  "all": 0.04,
+  "two_hop": 0.1
+ },
+ {
+  "lens": "plain",
+  "visit": 6,
+  "all": 0.32,
+  "two_hop": 0.2
+ },
+ {
+  "lens": "plain",
+  "visit": 7,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 8,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 9,
+  "all": 0.08,
+  "two_hop": 0.2
+ },
+ {
+  "lens": "plain",
+  "visit": 10,
+  "all": 0.24,
+  "two_hop": 0.2
+ },
+ {
+  "lens": "plain",
+  "visit": 11,
+  "all": 0.08,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 12,
+  "all": 1.11,
+  "two_hop": 0.31
+ },
+ {
+  "lens": "plain",
+  "visit": 13,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 14,
+  "all": 0.08,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 15,
+  "all": 0.08,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 16,
+  "all": 0.96,
+  "two_hop": 0.31
+ },
+ {
+  "lens": "plain",
+  "visit": 17,
+  "all": 0.68,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 18,
+  "all": 0.32,
+  "two_hop": 0.2
+ },
+ {
+  "lens": "plain",
+  "visit": 19,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 20,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 21,
+  "all": 0.04,
+  "two_hop": 0.1
+ },
+ {
+  "lens": "plain",
+  "visit": 22,
+  "all": 0.44,
+  "two_hop": 0.2
+ },
+ {
+  "lens": "plain",
+  "visit": 23,
+  "all": 1.19,
+  "two_hop": 0.92
+ },
+ {
+  "lens": "plain",
+  "visit": 24,
+  "all": 7.05,
+  "two_hop": 7.07
+ },
+ {
+  "lens": "plain",
+  "visit": 25,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 26,
+  "all": 0.08,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 27,
+  "all": 0.16,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 28,
+  "all": 1.91,
+  "two_hop": 1.13
+ },
+ {
+  "lens": "plain",
+  "visit": 29,
+  "all": 1.75,
+  "two_hop": 1.33
+ },
+ {
+  "lens": "plain",
+  "visit": 30,
+  "all": 0.32,
+  "two_hop": 0.2
+ },
+ {
+  "lens": "plain",
+  "visit": 31,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 32,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 33,
+  "all": 0.2,
+  "two_hop": 0.1
+ },
+ {
+  "lens": "plain",
+  "visit": 34,
+  "all": 2.39,
+  "two_hop": 0.61
+ },
+ {
+  "lens": "plain",
+  "visit": 35,
+  "all": 5.97,
+  "two_hop": 4.2
+ },
+ {
+  "lens": "plain",
+  "visit": 36,
+  "all": 21.97,
+  "two_hop": 21.72
+ },
+ {
+  "lens": "plain",
+  "visit": 37,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 38,
+  "all": 0.0,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 39,
+  "all": 0.04,
+  "two_hop": 0.0
+ },
+ {
+  "lens": "plain",
+  "visit": 40,
+  "all": 4.06,
+  "two_hop": 1.95
+ },
+ {
+  "lens": "plain",
+  "visit": 41,
+  "all": 3.3,
+  "two_hop": 2.56
+ },
+ {
+  "lens": "plain",
+  "visit": 42,
+  "all": 3.42,
+  "two_hop": 0.31
+ },
+ {
+  "lens": "plain",
+  "visit": 43,
+  "all": 40.37,
+  "two_hop": 32.58
+ },
+ {
+  "lens": "plain",
+  "visit": 44,
+  "all": 49.6,
+  "two_hop": 41.5
+ },
+ {
+  "lens": "plain",
+  "visit": 45,
+  "all": 47.33,
+  "two_hop": 37.91
+ },
+ {
+  "lens": "plain",
+  "visit": 46,
+  "all": 43.67,
+  "two_hop": 32.68
+ },
+ {
+  "lens": "plain",
+  "visit": 47,
+  "all": 23.41,
+  "two_hop": 9.02
+ },
+ {
+  "lens": "trained",
+  "visit": 0,
+  "all": 8.08,
+  "two_hop": 12.5
+ },
+ {
+  "lens": "trained",
+  "visit": 1,
+  "all": 10.15,
+  "two_hop": 16.19
+ },
+ {
+  "lens": "trained",
+  "visit": 2,
+  "all": 11.19,
+  "two_hop": 18.95
+ },
+ {
+  "lens": "trained",
+  "visit": 3,
+  "all": 13.06,
+  "two_hop": 22.54
+ },
+ {
+  "lens": "trained",
+  "visit": 4,
+  "all": 12.1,
+  "two_hop": 19.98
+ },
+ {
+  "lens": "trained",
+  "visit": 5,
+  "all": 12.7,
+  "two_hop": 20.08
+ },
+ {
+  "lens": "trained",
+  "visit": 6,
+  "all": 15.17,
+  "two_hop": 25.61
+ },
+ {
+  "lens": "trained",
+  "visit": 7,
+  "all": 12.42,
+  "two_hop": 21.31
+ },
+ {
+  "lens": "trained",
+  "visit": 8,
+  "all": 14.85,
+  "two_hop": 23.57
+ },
+ {
+  "lens": "trained",
+  "visit": 9,
+  "all": 16.52,
+  "two_hop": 25.72
+ },
+ {
+  "lens": "trained",
+  "visit": 10,
+  "all": 18.71,
+  "two_hop": 30.23
+ },
+ {
+  "lens": "trained",
+  "visit": 11,
+  "all": 16.64,
+  "two_hop": 27.15
+ },
+ {
+  "lens": "trained",
+  "visit": 12,
+  "all": 21.58,
+  "two_hop": 35.04
+ },
+ {
+  "lens": "trained",
+  "visit": 13,
+  "all": 10.43,
+  "two_hop": 19.77
+ },
+ {
+  "lens": "trained",
+  "visit": 14,
+  "all": 10.87,
+  "two_hop": 20.49
+ },
+ {
+  "lens": "trained",
+  "visit": 15,
+  "all": 12.1,
+  "two_hop": 22.44
+ },
+ {
+  "lens": "trained",
+  "visit": 16,
+  "all": 14.85,
+  "two_hop": 26.33
+ },
+ {
+  "lens": "trained",
+  "visit": 17,
+  "all": 13.89,
+  "two_hop": 24.49
+ },
+ {
+  "lens": "trained",
+  "visit": 18,
+  "all": 15.17,
+  "two_hop": 25.61
+ },
+ {
+  "lens": "trained",
+  "visit": 19,
+  "all": 13.3,
+  "two_hop": 24.39
+ },
+ {
+  "lens": "trained",
+  "visit": 20,
+  "all": 20.9,
+  "two_hop": 33.61
+ },
+ {
+  "lens": "trained",
+  "visit": 21,
+  "all": 23.09,
+  "two_hop": 36.89
+ },
+ {
+  "lens": "trained",
+  "visit": 22,
+  "all": 29.38,
+  "two_hop": 45.39
+ },
+ {
+  "lens": "trained",
+  "visit": 23,
+  "all": 28.42,
+  "two_hop": 44.77
+ },
+ {
+  "lens": "trained",
+  "visit": 24,
+  "all": 31.69,
+  "two_hop": 48.57
+ },
+ {
+  "lens": "trained",
+  "visit": 25,
+  "all": 9.83,
+  "two_hop": 19.36
+ },
+ {
+  "lens": "trained",
+  "visit": 26,
+  "all": 11.7,
+  "two_hop": 21.72
+ },
+ {
+  "lens": "trained",
+  "visit": 27,
+  "all": 13.18,
+  "two_hop": 23.05
+ },
+ {
+  "lens": "trained",
+  "visit": 28,
+  "all": 17.71,
+  "two_hop": 30.23
+ },
+ {
+  "lens": "trained",
+  "visit": 29,
+  "all": 14.93,
+  "two_hop": 25.51
+ },
+ {
+  "lens": "trained",
+  "visit": 30,
+  "all": 15.17,
+  "two_hop": 25.61
+ },
+ {
+  "lens": "trained",
+  "visit": 31,
+  "all": 13.46,
+  "two_hop": 23.57
+ },
+ {
+  "lens": "trained",
+  "visit": 32,
+  "all": 27.43,
+  "two_hop": 42.11
+ },
+ {
+  "lens": "trained",
+  "visit": 33,
+  "all": 31.09,
+  "two_hop": 45.08
+ },
+ {
+  "lens": "trained",
+  "visit": 34,
+  "all": 37.1,
+  "two_hop": 50.41
+ },
+ {
+  "lens": "trained",
+  "visit": 35,
+  "all": 36.31,
+  "two_hop": 50.41
+ },
+ {
+  "lens": "trained",
+  "visit": 36,
+  "all": 40.09,
+  "two_hop": 52.36
+ },
+ {
+  "lens": "trained",
+  "visit": 37,
+  "all": 12.06,
+  "two_hop": 23.87
+ },
+ {
+  "lens": "trained",
+  "visit": 38,
+  "all": 14.89,
+  "two_hop": 27.56
+ },
+ {
+  "lens": "trained",
+  "visit": 39,
+  "all": 15.21,
+  "two_hop": 27.77
+ },
+ {
+  "lens": "trained",
+  "visit": 40,
+  "all": 22.29,
+  "two_hop": 35.35
+ },
+ {
+  "lens": "trained",
+  "visit": 41,
+  "all": 17.12,
+  "two_hop": 27.56
+ },
+ {
+  "lens": "trained",
+  "visit": 42,
+  "all": 21.38,
+  "two_hop": 34.43
+ },
+ {
+  "lens": "trained",
+  "visit": 43,
+  "all": 52.27,
+  "two_hop": 63.22
+ },
+ {
+  "lens": "trained",
+  "visit": 44,
+  "all": 58.24,
+  "two_hop": 65.98
+ },
+ {
+  "lens": "trained",
+  "visit": 45,
+  "all": 56.41,
+  "two_hop": 66.19
+ },
+ {
+  "lens": "trained",
+  "visit": 46,
+  "all": 54.02,
+  "two_hop": 63.83
+ },
+ {
+  "lens": "trained",
+  "visit": 47,
+  "all": 50.24,
+  "two_hop": 60.45
+ }
+]
