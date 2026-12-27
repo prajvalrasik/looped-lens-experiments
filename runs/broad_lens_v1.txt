@@ -1,0 +1,20 @@
+38400 positions from 600 passages; 3840 held out for choosing the ridge strength
+
+visit 12 (questions: names/votes, then votes by kind; held-out text: top-1 agreement with the target)
+  starter          all 1%/1%  direct 2%  two_hop 0%  binding 0%  strict-subset 1%
+  to44 (ridge 0.001) all 0%/0%  direct 1%  two_hop 0%  binding 0%  strict-subset 0%   | text agreement 14% (plain lens 2%) | chat 0%  chat_nosys 0%  raw 0%  raw_qa 0%  cloze 2%
+  final (ridge 0.001) all 0%/0%  direct 0%  two_hop 0%  binding 0%  strict-subset 0%   | text agreement 25% (plain lens 3%) | chat 0%  chat_nosys 0%  raw 0%  raw_qa 0%  cloze 1%
+
+visit 24 (questions: names/votes, then votes by kind; held-out text: top-1 agreement with the target)
+  starter          all 7%/7%  direct 9%  two_hop 7%  binding 0%  strict-subset 7%
+  to44 (ridge 0.0001) all 6%/5%  direct 6%  two_hop 6%  binding 0%  strict-subset 4%   | text agreement 14% (plain lens 3%) | chat 6%  chat_nosys 11%  raw 2%  raw_qa 2%  cloze 7%
+  final (ridge 0.0001) all 1%/1%  direct 1%  two_hop 0%  binding 0%  strict-subset 1%   | text agreement 23% (plain lens 2%) | chat 1%  chat_nosys 0%  raw 0%  raw_qa 0%  cloze 1%
+
+visit 36 (questions: names/votes, then votes by kind; held-out text: top-1 agreement with the target)
+  starter          all 25%/22%  direct 27%  two_hop 21%  binding 0%  strict-subset 18%
+  to44 (ridge 0.01) all 25%/23%  direct 29%  two_hop 22%  binding 0%  strict-subset 20%   | text agreement 18% (plain lens 6%) | chat 25%  chat_nosys 29%  raw 1%  raw_qa 32%  cloze 34%
+  final (ridge 0.01) all 4%/4%  direct 4%  two_hop 4%  binding 0%  strict-subset 3%   | text agreement 27% (plain lens 1%) | chat 4%  chat_nosys 3%  raw 0%  raw_qa 6%  cloze 6%
+visit 24 to44: 25% (8640 positions): text 11%, questions 5% (two-hop 5%, strict 4%) | 50% (17280 positions): text 13%, questions 4% (two-hop 4%, strict 3%) | 100% (34560 positions): text 14%, questions 5% (two-hop 6%, strict 4%)
+visit 24 final: 25% (8640 positions): text 21%, questions 1% (two-hop 2%, strict 1%) | 50% (17280 positions): text 23%, questions 0% (two-hop 0%, strict 0%) | 100% (34560 positions): text 23%, questions 1% (two-hop 0%, strict 1%)
+visit 36 to44: 25% (8640 positions): text 14%, questions 20% (two-hop 19%, strict 18%) | 50% (17280 positions): text 16%, questions 20% (two-hop 21%, strict 18%) | 100% (34560 positions): text 18%, questions 23% (two-hop 23%, strict 20%)
+visit 36 final: 25% (8640 positions): text 24%, questions 7% (two-hop 7%, strict 5%) | 50% (17280 positions): text 25%, questions 3% (two-hop 3%, strict 3%) | 100% (34560 positions): text 27%, questions 4% (two-hop 4%, strict 3%)
