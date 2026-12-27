@@ -1,0 +1,90 @@
+2512 questions; computing three lenses at 48 visits on mps...
+
+The model's own answers: right on 65% overall; by kind: direct 70%, two_hop 56%, binding 74%; by format: chat 76%, chat_nosys 72%, raw 32%, raw_qa 92%, cloze 52%
+
+=== logit: share of questions whose top-10 names the intermediate, visits 0-47 (digit = tenths; '.' = under 5%) ===
+                0         1         2         3         4          best visit
+           all  ........................0..........02......56553   44 (61%)
+        direct  ........................0..........02...00056663   44 (65%)
+       two_hop  ........................0..........03......56652   44 (68%)
+       binding  ..........................................001111   44 (19%)
+          chat  ........................0..........02......45440   44 (52%)
+    chat_nosys  ........................1..........02....0.5665.   44 (64%)
+           raw  ...........................................34433   44 (48%)
+        raw_qa  ............................00.....14...11168877   44 (85%)
+         cloze  ............0...........1.........014......67765   44 (73%)
+two_hop answer  ........................0...........2......44443   (the final answer, which votes against the bridge)
+
+=== layer_in: share of questions whose top-10 names the intermediate, visits 0-47 (digit = tenths; '.' = under 5%) ===
+                0         1         2         3         4          best visit
+           all  ........................0..........02.0.0013312.   43 (31%)
+        direct  ........................0..........02.000.13312.   43 (34%)
+       two_hop  ........................0...........3.0.0013312.   43 (33%)
+       binding  ..........................................01101.   44 (15%)
+          chat  ........................0..........02.0.0113312.   44 (33%)
+    chat_nosys  ........................1..........02...1123313.   44 (34%)
+           raw  ...........................................00...   44 (8%)
+        raw_qa  ............................0......14.101.35524.   43 (59%)
+         cloze  ............0...........1.........014.100.232.1.   36 (41%)
+two_hop answer  ........................0...........1...0.12201.   (the final answer, which votes against the bridge)
+
+=== final_in: share of questions whose top-10 names the intermediate, visits 0-47 (digit = tenths; '.' = under 5%) ===
+                0         1         2         3         4          best visit
+           all  ........................................0..45542   44 (58%)
+        direct  ........................................00056653   44 (62%)
+       two_hop  .........................................0.46642   44 (65%)
+       binding  ..........................................011111   44 (19%)
+          chat  ...........................................45440   44 (51%)
+    chat_nosys  ........................................00.56650   44 (63%)
+           raw  ...........................................24432   44 (41%)
+        raw_qa  ............................00......0...11268877   44 (84%)
+         cloze  ...........................................56654   44 (67%)
+two_hop answer  ...........................................44443   (the final answer, which votes against the bridge)
+
+=== Simulated pass rate with the starter's visits [12, 24, 34, 35, 36, 43, 44, 45, 46, 47] ===
+                    logit   layer_in   final_in   (questions the model gets right only)
+           all        54%        34%        51%   logit: 57% of 1631
+        direct        71%        42%        67%   logit: 79% of 876
+       two_hop        43%        29%        40%   logit: 35% of 548
+       binding        21%        15%        21%   logit: 28% of 207
+          chat        55%        38%        52%   logit: 53% of 664
+    chat_nosys        68%        45%        66%   logit: 73% of 212
+           raw        41%         9%        35%   logit: 42% of 175
+        raw_qa        60%        50%        60%   logit: 59% of 375
+         cloze        54%        36%        52%   logit: 63% of 205
+
+=== By family (logit lens, intermediate in top-10) ===
+       bind_possession  binding  ...........................................02111  pass 18%  model right 68%
+               compare  binding  ............................................10.1  pass 14%  model right 69%
+            list_index  binding  ..........................................122222  pass 32%  model right 88%
+          animal_young   direct  ...........................................57774  pass 82%  model right 70%
+             arith_add   direct  ............................................0120  pass 18%  model right 51%
+             arith_mul   direct  ............................................1111  pass 19%  model right 52%
+             arith_sub   direct  ............................................1111  pass 14%  model right 52%
+         athlete_sport   direct  ..................................114......88773  pass 91%  model right 78%
+       country_capital   direct  ........................0.........003......89884  pass 90%  model right 70%
+      country_currency   direct  ........................1.........114...00088773  pass 89%  model right 71%
+      country_language   direct  ........................1...00....013...11078885  pass 94%  model right 87%
+              day_next   direct  ............0...........0...........1...0..45455  pass 47%  model right 75%
+      landmark_country   direct  ........................2..........14...00087765  pass 95%  model right 80%
+            month_next   direct  ....................................1...0.046455  pass 54%  model right 83%
+   musician_instrument   direct  ........................0...........2...0..66664  pass 74%  model right 61%
+          object_color   direct  ............1...11.....14...21.....35...22258864  pass 93%  model right 89%
+              opposite   direct  .............................0.....13...21156664  pass 74%  model right 75%
+        person_country   direct  ........................1...11.....04...11069864  pass 95%  model right 71%
+          work_creator   direct  ........................0.........002......77662  pass 84%  model right 62%
+           arith_2step  two_hop  ............................................211.  pass 15%  model right 52%
+     athlete_team_size  two_hop  ....................................0......77771  pass 69%  model right 70%
+      capital_currency  two_hop  ........................1..........04....0.57752  pass 50%  model right 52%
+      capital_language  two_hop  .......................01..........02......66653  pass 42%  model right 66%
+             day_2step  two_hop  ........................0...........1...10.67775  pass 39%  model right 32%
+      landmark_capital  two_hop  ........................1..........16....0.89863  pass 45%  model right 67%
+     landmark_currency  two_hop  ........................2....0.....06...01.68873  pass 62%  model right 45%
+     landmark_language  two_hop  ........................1..........15...00.89973  pass 39%  model right 75%
+           month_2step  two_hop  ............................00......1......57773  pass 62%  model right 31%
+       musician_family  two_hop  ....................................1......45451  pass 41%  model right 45%
+        person_capital  two_hop  ....................................4......78742  pass 51%  model right 53%
+       person_language  two_hop  ....................................3......68753  pass 35%  model right 72%
+  work_creator_country  two_hop  ....................................1......54441  pass 42%  model right 64%
+
+saved per-question results to research/runs/maps_v1.json

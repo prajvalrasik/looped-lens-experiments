@@ -1,0 +1,16 @@
+# Large or easy to rebuild, kept local
+weights/
+activations/
+corpus/
+data/text_v1/
+runs/*.json
+runs/*.jsonl
+runs/collect_text_v1.log
+!runs/per_visit.json
+
+# The challenge's practice questions stay in the challenge repo
+data/practice/
+questions/practice/
+
+__pycache__/
+.DS_Store
